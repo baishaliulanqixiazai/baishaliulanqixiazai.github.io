@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>白鲨浏览器 - 锐不可当的极速浏览器</title>
+<meta name="description" content="白鲨浏览器以顶级掠食者的速度与力量为设计理念，搭载全新量子引擎和智能加速技术，为您带来锐不可当的上网体验。">
+<meta name="keywords" content="白鲨浏览器,白鲨,浏览器,极速浏览器,游戏浏览器">
+<meta name="robots" content="index,follow">
+<style>
+:root{--d:#0b1120;--b:#020617;--c:#06b6d4;--c2:#3b82f6;--t:#e2e8f0;--m:#64748b;--g:#f0f4f8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;color:#1e293b;background:#fff;line-height:1.7}
+.container{max-width:1120px;margin:0 auto;padding:0 28px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,17,32,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(6,182,212,.08)}
+.nav-inner{display:flex;align-items:center;height:64px;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:17px;font-weight:600}
+.nav-logo em{font-style:normal;width:28px;height:28px;background:linear-gradient(135deg,var(--c),var(--c2));clip-path:polygon(0 0,100% 0,70% 100%,0 100%);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.hero{background:linear-gradient(170deg,var(--d) 0%,var(--b) 60%,#0f2027 100%);color:#fff;padding:130px 0 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(0deg,rgba(6,182,212,.03) 0%,transparent 100%)}
+.hero::after{content:'';position:absolute;top:40%;left:10%;width:300px;height:2px;background:linear-gradient(90deg,transparent,rgba(6,182,212,.1),transparent);transform:rotate(-30deg)}
+.hero h1{font-size:3.6em;font-weight:800;margin-bottom:14px;line-height:1.1;letter-spacing:-1px}
+.hero h1 i{font-style:normal;background:linear-gradient(90deg,var(--c),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.05em;color:rgba(255,255,255,.5);max-width:580px;margin:0 auto 34px;line-height:1.85}
+.tagline{display:inline-flex;align-items:center;gap:8px;padding:4px 16px;border:1px solid rgba(6,182,212,.2);border-radius:4px;font-size:.72em;color:var(--c);margin-bottom:22px;letter-spacing:2px;font-family:monospace}
+.tagline span{width:6px;height:6px;background:var(--c);border-radius:50%;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;border-radius:4px;font-size:.9em;font-weight:600;text-decoration:none;transition:all .25s;min-width:160px;justify-content:center;letter-spacing:.5px;text-transform:uppercase}
+.btn-prime{background:linear-gradient(90deg,var(--c),var(--c2));color:#fff;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn-prime:hover{transform:translateX(3px);box-shadow:0 0 30px rgba(6,182,212,.25)}
+.btn-ghost{background:transparent;color:var(--c);border:1px solid rgba(6,182,212,.25);border-radius:4px}
+.btn-ghost:hover{background:rgba(6,182,212,.04);border-color:rgba(6,182,212,.4)}
+.sec{padding:80px 0}
+.sec-alt{background:var(--g);padding:80px 0}
+.sec-dark{background:var(--d);padding:80px 0;color:#fff}
+.sh-title{text-align:center;margin-bottom:48px}
+.sh-title .c{display:inline-block;color:var(--c);font-size:.75em;font-weight:700;letter-spacing:4px;margin-bottom:8px;font-family:monospace}
+.sh-title h2{font-size:2em;font-weight:700;color:var(--c);margin-bottom:8px}
+.sh-title p{color:var(--m);font-size:.93em}
+.sec-dark .sh-title p{color:rgba(255,255,255,.4)}
+.stats-flex{display:flex;justify-content:center;gap:0;flex-wrap:wrap;border:1px solid rgba(6,182,212,.06);border-radius:4px;overflow:hidden}
+.stat-box{flex:1;min-width:160px;padding:32px 24px;text-align:center;background:rgba(6,182,212,.02);border-right:1px solid rgba(6,182,212,.06)}
+.stat-box:last-child{border-right:none}
+.stat-num{font-size:2.5em;font-weight:200;color:var(--c);letter-spacing:-1px;font-family:monospace}
+.stat-label{font-size:.8em;color:var(--m);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+.ft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(6,182,212,.06)}
+.ft-card{padding:40px 28px;text-align:center;background:#fff;transition:all .25s;position:relative}
+.ft-card:hover{background:#f8fafc;z-index:1}
+.ft-card .ic{font-size:28px;margin-bottom:14px}
+.ft-card h3{font-size:1em;font-weight:600;color:var(--d);margin-bottom:8px}
+.ft-card p{font-size:.85em;color:var(--m);line-height:1.6}
+.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.adv-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04);padding:32px 20px;text-align:center;border-radius:4px;transition:all .25s}
+.adv-item:hover{background:rgba(255,255,255,.05);border-color:rgba(6,182,212,.1);transform:translateY(-3px)}
+.adv-item .n{font-size:1.8em;font-weight:700;color:rgba(6,182,212,.2);font-family:monospace;margin-bottom:8px}
+.adv-item h4{font-size:.9em;font-weight:600;color:#e2e8f0;margin-bottom:6px}
+.adv-item p{font-size:.82em;color:rgba(255,255,255,.4);line-height:1.5}
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sc-item{border-radius:4px;padding:32px 24px;border:1px solid #e5e7eb;transition:all .25s;position:relative}
+.sc-item:hover{border-color:var(--c);box-shadow:0 0 20px rgba(6,182,212,.04)}
+.sc-item .ic{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(6,182,212,.06);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);margin-bottom:14px;font-size:18px}
+.sc-item h4{font-size:.93em;font-weight:600;color:var(--d);margin-bottom:6px}
+.sc-item p{font-size:.84em;color:var(--m);line-height:1.55}
+.tml{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.tml::before{content:'';position:absolute;top:28px;left:16.66%;right:16.66%;height:1px;background:linear-gradient(90deg,var(--c),var(--c2),transparent)}
+.tml-item{text-align:center}
+.tml-num{width:36px;height:36px;border-radius:50%;border:2px solid var(--c);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--c);font-size:13px;font-weight:700;background:rgba(6,182,212,.04)}
+.tml-item h4{font-size:.9em;font-weight:600;color:var(--d);margin-bottom:6px}
+.tml-item p{font-size:.82em;color:var(--m);line-height:1.5}
+.dl{background:linear-gradient(90deg,var(--d),#0f2027);padding:65px 0;text-align:center;position:relative}
+.dl::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.4}
+.dl h2{font-size:1.8em;font-weight:700;color:#fff;margin-bottom:10px}
+.dl p{color:rgba(255,255,255,.4);margin-bottom:30px}
+.footer{background:var(--b);color:rgba(255,255,255,.2);text-align:center;padding:24px 0;font-size:.78em;border-top:1px solid rgba(6,182,212,.03)}
+@media(max-width:768px){
+.hero h1{font-size:2.4em}.hero{padding:100px 0 45px}
+.stat-box{flex:50%;min-width:auto;border-right:none;border-bottom:1px solid rgba(6,182,212,.06)}
+.stat-box:nth-child(odd){border-right:1px solid rgba(6,182,212,.06)}
+.ft-grid{grid-template-columns:1fr;gap:1px}
+.adv-grid,.sc-grid{grid-template-columns:1fr;gap:16px}
+.tml::before{display:none}
+.sec,.sec-alt,.sec-dark{padding:50px 0}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="container"><div class="nav-inner"><div class="nav-logo"><em>▼</em>白鲨浏览器</div></div></div></nav>
+<section class="hero"><div class="container">
+<div class="tagline"><span></span> SHARK SPEED · 锐不可当</div>
+<h1>以掠食者的速度<br><i>定义浏览新标准</i></h1>
+<p>白鲨浏览器搭载全新量子加速引擎，页面加载速度提升320%。以顶级掠食者的锐利与敏捷，劈开网络延迟，为您带来前所未有的极速浏览体验。</p>
+<div class="hero-btns">
+<a class="btn btn-prime" href="https://www.xiazai.889988.info/" rel="nofollow">立即下载</a>
+<a class="btn btn-ghost" href="https://www.xiazai.889988.info/" rel="nofollow">移动版</a>
+</div></div></section>
+<section class="sec"><div class="container">
+<div class="stats-flex">
+<div class="stat-box"><div class="stat-num">920</div><div class="stat-label">万用户</div></div>
+<div class="stat-box"><div class="stat-num">4.9★</div><div class="stat-label">评分</div></div>
+<div class="stat-box"><div class="stat-num">0.2s</div><div class="stat-label">启动</div></div>
+<div class="stat-box"><div class="stat-num">56</div><div class="stat-label">国家</div></div>
+</div></div></section>
+<section class="sec-alt"><div class="container">
+<div class="sh-title"><div class="c">FEATURES</div><h2>六大核心引擎</h2><p>每一个模块都为速度而生，为效率而造</p></div>
+<div class="ft-grid">
+<div class="ft-card"><div class="ic">⚡</div><h3>量子加速引擎</h3><p>全新自研量子渲染架构，页面加载速度达传统浏览器的3.2倍。智能预判并提前加载您的下一步操作，网络延迟几乎为零。</p></div>
+<div class="ft-card"><div class="ic">🦈</div><h3>鲨鱼智能缓存</h3><p>创新的AI缓存算法，深度学习您的浏览模式，自动缓存高频访问资源。重复访问速度提升500%，流量消耗降低40%。</p></div>
+<div class="ft-card"><div class="ic">🔒</div><h3>深蓝安全盾</h3><p>多层次安全防护体系，实时更新威胁情报库。AI行为分析引擎主动识别并拦截零日攻击和高级持续性威胁，守护您的数字资产。</p></div>
+<div class="ft-card"><div class="ic">🎮</div><h3>游戏加速模式</h3><p>一键开启游戏模式，自动优化系统资源分配，关闭非必要后台进程。网络延迟降低60%，为您带来职业级的游戏网络体验。</p></div>
+<div class="ft-card"><div class="ic">📊</div><h3>性能监控面板</h3><p>实时显示CPU、内存、网络使用情况，可视化展示页面加载性能。专业级性能分析工具，让您清晰了解浏览器的每一次运算。</p></div>
+<div class="ft-card"><div class="ic">🔗</div><h3>智能链路加速</h3><p>基于全球节点网络智能路由，自动选择最优网络路径。跨国访问延迟降低70%，确保无论访问何处都能享受本地级速度。</p></div>
+</div></div></section>
+<section class="sec-dark"><div class="container">
+<div class="sh-title"><div class="c" style="color:var(--c)">ADVANTAGES</div><h2 style="color:#fff">掠食级优势</h2><p>不止于快，更是全维度的领先</p></div>
+<div class="adv-grid">
+<div class="adv-item"><div class="n">01</div><h4>疾速启动</h4><p>冷启动速度仅0.2秒，告别等待。优化的启动流程让您点击图标后即刻开始浏览，时间就是一切。</p></div>
+<div class="adv-item"><div class="n">02</div><h4>零卡顿渲染</h4><p>基于全新渲染管线的零卡顿技术，即使同时打开100个标签页，依然保持60fps的流畅滚动和操作响应。</p></div>
+<div class="adv-item"><div class="n">03</div><h4>智能省电模式</h4><p>先进的电源管理技术，根据使用场景智能调节性能策略。浏览续航延长45%，让您的笔记本飞得更久。</p></div>
+<div class="adv-item"><div class="n">04</div><h4>深度定制能力</h4><p>从界面布局到快捷键映射，从鼠标手势到标签行为，几乎每一个细节都可以按您的喜好自由定制，打造专属浏览空间。</p></div>
+</div></div></section>
+<section class="sec"><div class="container">
+<div class="sh-title"><div class="c">SCENARIOS</div><h2>适用场景</h2><p>无论工作娱乐，白鲨都能胜任</p></div>
+<div class="sc-grid">
+<div class="sc-item"><div class="ic">⚡</div><h4>极致速度追求</h4><p>对于网络延迟零容忍的专业人士，白鲨浏览器的量子加速引擎和智能路由技术确保每一次点击都得到最快速响应，绝不浪费您的时间。</p></div>
+<div class="sc-item"><div class="ic">🎮</div><h4>硬核游戏玩家</h4><p>游戏加速模式自动优化网络和系统资源，延迟大幅降低。内置游戏直播聚合和攻略助手，让您一站式掌握游戏资讯和技巧。</p></div>
+<div class="sc-item"><div class="ic">💼</div><h4>高效商务办公</h4><p>强大的多标签管理、分屏浏览和书签系统，让同时处理多个工作任务游刃有余。企业级安全策略满足合规要求，保障商业数据安全。</p></div>
+</div></div></section>
+<section class="sec-alt"><div class="container">
+<div class="sh-title"><div class="c">STEPS</div><h2>即刻加入</h2><p>三步开启白鲨极速之旅</p></div>
+<div class="tml">
+<div class="tml-item"><div class="tml-num">1</div><h4>下载安装</h4><p>免费下载白鲨浏览器，支持全平台操作系统，即下即用</p></div>
+<div class="tml-item"><div class="tml-num">2</div><h4>数据迁移</h4><p>一键导入原有浏览器书签和密码，无缝切换零学习成本</p></div>
+<div class="tml-item"><div class="tml-num">3</div><h4>开启极速</h4><p>启动游戏加速或性能模式，体验前所未有的流畅浏览</p></div>
+</div></div></section>
+<section class="dl"><div class="container">
+<h2>白鲨 · 锐不可当</h2><p>免费使用 · 支持 Windows / macOS / Linux / Android / iOS</p>
+<div class="hero-btns" style="justify-content:center">
+<a class="btn btn-prime" href="https://www.xiazai.889988.info/" rel="nofollow">PC 客户端下载</a>
+<a class="btn btn-ghost" href="https://www.xiazai.889988.info/" rel="nofollow">手机版本下载</a>
+</div></div></section>
+<footer class="footer"><div class="container">© 2026 白鲨浏览器 · 保留所有权利</div></footer>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"Ju40pEfBnabx2cSK",ck:"Ju40pEfBnabx2cSK"})</script>
+</body></html>
